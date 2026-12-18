@@ -1,0 +1,135 @@
+/* The website's glass, copied from the client app's `frontend/shared/src/components/ui/glass/glass.css` and trimmed to what
+   the menu bar uses (the rest: top bar, sticky edge, floating action, switch, ringed segmented control, rim are not copied).
+   THE BLUR LIVES ONLY HERE: change the two variables and every blurred surface follows; no component writes its own
+   `backdrop-blur`. Colours come from the `--glass-*` tokens in `src/app/globals.css` (light + dark).
+   Lite mode = `html.lite` (set from `readLiteMode()` by `use-lens`), and `prefers-reduced-transparency` / no
+   `backdrop-filter` fall back to no blur. Only `transform` and `opacity` may animate on these surfaces. */
+:root {
+  --glass-blur: blur(22px) saturate(1.8); /* glass surfaces */
+}
+.glass {
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  background: color-mix(in oklch, var(--lens-tint, transparent) 14%, var(--glass-fill));
+  box-shadow: inset 0 1px 0 var(--glass-edge), 0 8px 24px var(--glass-shadow);
+}
+
+/* The lens of the bar at rest: only a patch a little darker than the track, in both modes, with no ring. */
+.glass-flat-lens {
+  background: color-mix(in oklch, var(--lens-tint, transparent) 14%, oklch(0 0 0 / 0.08));
+  box-shadow: none;
+}
+:root.dark .glass-flat-lens {
+  /* a see-through light patch, a step above the bar (never a dark hole) */
+  background: color-mix(in oklch, var(--lens-tint, transparent) 14%, oklch(1 0 0 / 0.1));
+}
+
+/* A held lens (`data-pressed`, set by lens-controller): clear, above the labels. No drawn ring: only a faint light and shadow. */
+:is(:root, :root.dark) [data-pressed]:is(.glass, .glass-flat-lens) {
+  z-index: 20;
+  pointer-events: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: oklch(1 0 0 / calc(0.18 * var(--glass-lens, 1)));
+  box-shadow:
+    inset 0 1px 1px oklch(1 0 0 / calc(0.3 * var(--glass-white, 1))),
+    inset 0 -1px 1px oklch(1 0 0 / calc(0.18 * var(--glass-white, 1))),
+    inset 0 0 10px oklch(1 0 0 / calc(0.07 * var(--glass-white, 1))),
+    0 0 0 0.5px oklch(0 0 0 / 0.18),
+    0 6px 18px oklch(0 0 0 / 0.2);
+}
+/* A held lens in dark mode: a soft light grey, a step brighter than the bar. */
+:root.dark [data-pressed]:is(.glass, .glass-flat-lens) {
+  background: oklch(1 0 0 / calc(0.16 * var(--glass-lens, 1)));
+}
+
+/* The soft copy (lens-copy.ts): while the lens is held, a bigger copy of the options sits over the real ones, visible only
+   inside the lens through a soft-edged mask; the real options are hidden inside the lens by the opposite mask. At the border
+   the two cross-fade, so the letters melt from small to big instead of being cut. */
+:root {
+  /* a capsule whose edge fades over about 16 px (stretched to the box: soft, so the stretch does not show) */
+  --glass-mask-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 62' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeGaussianBlur stdDeviation='3'/%3E%3C/filter%3E%3Crect x='8' y='8' width='94' height='46' rx='23' filter='url(%23b)'/%3E%3C/svg%3E");
+}
+.glass-content[data-copy] {
+  -webkit-mask-image: var(--glass-mask-soft), linear-gradient(#000 0 0);
+  mask-image: var(--glass-mask-soft), linear-gradient(#000 0 0);
+  -webkit-mask-position: var(--mx) var(--my), 0 0;
+  mask-position: var(--mx) var(--my), 0 0;
+  -webkit-mask-size: var(--mw) var(--mh), 100% 100%;
+  mask-size: var(--mw) var(--mh), 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.glass-copy {
+  /* a lens-sized window with a fixed soft mask; it only moves by transform (nothing is redrawn) */
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 15;
+  pointer-events: none;
+  overflow: clip; /* the grown picture must not make the page wider (a phone would zoom out to fit it) */
+  will-change: transform;
+  -webkit-mask-image: var(--glass-mask-soft);
+  mask-image: var(--glass-mask-soft);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.glass-content.glass-copy-in {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  box-sizing: border-box;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* The box around a lens control's options. Its margin (negative outside, padding inside) holds the whole held lens and
+   its soft copy. The margin takes no touches. */
+.glass-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  /* 12px: at least the held lens's 10 px (`LENS_OUT`); the bar sets its own (pad + 10). 5px above and below holds the lifted lens. */
+  margin: -5px calc(-1 * var(--glass-bleed, 12px));
+  padding: 5px var(--glass-bleed, 12px);
+  pointer-events: none;
+}
+.glass-content > * {
+  pointer-events: auto;
+}
+/* While the lens moves, lens-follow.ts sizes the options and clips each one's two icons to the lens, so both stay
+   opaque. No `will-change` here: layers coming and going cost frames. */
+.glass-content[data-follow] svg {
+  opacity: 1;
+}
+/* The selected option is a little bigger (lens-follow.ts `REST_ZOOM`). */
+.glass-content > [data-under] > * {
+  transform: scale(1.08);
+}
+
+/* Fallbacks: no blur, and a solid fill where the glass has its own. */
+:root.lite .glass,
+.glass[data-lite] {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--glass-solid);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--glass-solid);
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: var(--glass-solid);
+  }
+}

@@ -1,0 +1,361 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "../components/glass/glass.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans), sans-serif;
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --font-display: var(--font-barlow), var(--font-geist-sans), sans-serif;
+  --color-sky: var(--sky);
+  --color-aqua: var(--aqua);
+  --color-deep: var(--deep);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* The type scale. The three heading sizes are poster type: the condensed display face in capitals (`.text-display`, `.text-title`, `.text-heading` below). Urdu overrides both below. */
+@theme {
+  --text-display: clamp(2.5rem, 1.2rem + 4.2vw, 7rem);
+  --text-display--line-height: 0.96;
+  --text-display--letter-spacing: -0.005em;
+  --text-display--font-weight: 700;
+  --text-title: clamp(2.5rem, 1.4rem + 4vw, 4.5rem);
+  --text-title--line-height: 0.98;
+  --text-title--letter-spacing: -0.005em;
+  --text-title--font-weight: 700;
+  --text-heading: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  --text-heading--line-height: 1.02;
+  --text-heading--letter-spacing: 0;
+  --text-heading--font-weight: 700;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  --text-lead--line-height: 1.6;
+  --text-lead--letter-spacing: -0.005em;
+}
+
+/* UI redesign: paper-white water, ink navy, cobalt. Everything here is checked by `scripts/check-contrast.mjs` (WCAG AA): run it after changing a colour. */
+:root {
+  --background: oklch(0.954 0.01 181);
+  --foreground: oklch(0.205 0.048 250);
+  --card: oklch(0.992 0.002 165);
+  --card-foreground: oklch(0.205 0.048 250);
+  --popover: oklch(0.992 0.002 165);
+  --popover-foreground: oklch(0.205 0.048 250);
+  --primary: oklch(0.497 0.283 264);
+  --primary-foreground: oklch(0.995 0.003 165);
+  --secondary: oklch(0.928 0.016 183);
+  --secondary-foreground: oklch(0.205 0.048 250);
+  --muted: oklch(0.928 0.016 183);
+  --muted-foreground: oklch(0.491 0.044 243);
+  --accent: oklch(0.909 0.025 206);
+  --accent-foreground: oklch(0.205 0.048 250);
+  --destructive: oklch(0.5 0.2 27);
+  --border: oklch(0.8 0.02 230);
+  --input: oklch(0.56 0.04 240);
+  --ring: oklch(0.497 0.283 264);
+  --radius: 0.875rem;
+  /* brand extras: sky = pale water, aqua = the water colour (liquid letters, bottle), deep = dark water */
+  --sky: oklch(0.927 0.033 201);
+  --aqua: oklch(0.707 0.119 206);
+  --deep: oklch(0.237 0.077 257);
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='20'%3E%3Cpath d='M0 10Q18.75 1 37.5 10T75 10T112.5 10T150 10V20H0Z' fill='%2312b5c4'/%3E%3C/svg%3E");
+  /* the glass (copied from the client app's index.css, tinted water blue) */
+  --lens-tint: oklch(0.62 0.14 230);
+  --glass-fill: oklch(0.99 0.01 230 / 0.55);
+  --glass-edge: oklch(1 0 0 / 0.9);
+  --glass-shadow: oklch(0.3 0.08 250 / 0.16);
+  --glass-solid: oklch(0.975 0.012 230);
+}
+
+.dark {
+  --background: oklch(0.145 0.03 248);
+  --foreground: oklch(0.962 0.015 187);
+  --card: oklch(0.215 0.05 254);
+  --card-foreground: oklch(0.962 0.015 187);
+  --popover: oklch(0.215 0.05 254);
+  --popover-foreground: oklch(0.962 0.015 187);
+  --primary: oklch(0.856 0.155 178);
+  --primary-foreground: oklch(0.181 0.048 253);
+  --secondary: oklch(0.258 0.061 253);
+  --secondary-foreground: oklch(0.962 0.015 187);
+  --muted: oklch(0.258 0.061 253);
+  --muted-foreground: oklch(0.702 0.041 231);
+  --accent: oklch(0.296 0.063 246);
+  --accent-foreground: oklch(0.962 0.015 187);
+  --destructive: oklch(0.72 0.17 22);
+  --border: oklch(0.36 0.05 245);
+  --input: oklch(0.6 0.05 240);
+  --ring: oklch(0.856 0.155 178);
+  --sky: oklch(0.281 0.069 252);
+  --aqua: oklch(0.856 0.155 178);
+  --deep: oklch(0.277 0.104 260);
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='20'%3E%3Cpath d='M0 10Q18.75 1 37.5 10T75 10T112.5 10T150 10V20H0Z' fill='%2319f0d0'/%3E%3C/svg%3E");
+  --lens-tint: oklch(0.7 0.12 230);
+  --glass-fill: oklch(0.24 0.04 250 / 0.55);
+  --glass-edge: oklch(1 0 0 / 0.16);
+  --glass-shadow: oklch(0 0.05 250 / 0.55);
+  --glass-solid: oklch(0.24 0.04 250);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 28%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+/* Urdu is set in Nastaliq (loaded only on /ur). Its letters are tall, sit low and are joined, so page text needs tall lines and NO letter-spacing
+   (a negative value pulls the joined letters apart). The bar keeps its own. */
+html[lang='ur'] body {
+  font-family: var(--font-urdu), var(--font-geist-sans), sans-serif;
+}
+html[lang='ur'] :is(main, footer) :is(h1, h2, p, span, a, li) {
+  letter-spacing: 0;
+}
+html[lang='ur'] :is(main, footer) h1 {
+  line-height: 1.8;
+}
+/* Nastaliq is large for its point size: the display sizes step down in Urdu, and the capitals / condensed face do not apply */
+html[lang='ur'] .text-display {
+  font-size: clamp(2rem, 1.3rem + 2.4vw, 3.5rem);
+}
+html[lang='ur'] .text-title {
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 3.25rem);
+}
+html[lang='ur'] :is(.text-display, .text-title, .text-heading, .font-display) {
+  font-family: inherit;
+  text-transform: none;
+  font-weight: 700;
+}
+html[lang='ur'] :is(main, footer) :is(h2, p, span, a, li):not([data-mock] *) {
+  line-height: 2.2;
+}
+
+/* D2: the hero. Only `transform` and `opacity` move. Each effect stops under reduced motion, and on a slow phone (`html.lite`, set by the lens hook). */
+.hero-rings {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.hero-rings > span {
+  grid-area: 1 / 1;
+  width: 22rem; height: 22rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in oklch, var(--ring-color, var(--primary)) 30%, transparent);
+  animation: hero-ring 8s ease-out infinite;
+}
+.hero-rings > span:nth-child(2) { animation-delay: 2.6s; }
+.hero-rings > span:nth-child(3) { animation-delay: 5.3s; }
+@keyframes hero-ring {
+  from { transform: scale(0.55); opacity: 0.7; }
+  to { transform: scale(1.25); opacity: 0; }
+}
+.hero-rise {
+  animation: hero-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--d, 0s);
+}
+@keyframes hero-rise {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise, .wave-move { animation: none; }
+  .hero-rings > span { animation: none; opacity: 0.35; transform: scale(0.9); }
+  .hero-rings > span:nth-child(n + 2) { display: none; }
+}
+:root.lite .hero-rise, :root.lite .wave-move { animation: none; }
+:root.lite .hero-rings > span { animation: none; opacity: 0.35; transform: scale(0.9); }
+:root.lite .hero-rings > span:nth-child(n + 2) { display: none; }
+
+/* D3: the motion language. One reveal, one lift, one press, one link: the same on every page. */
+
+/* Reveal on scroll, CSS only (scroll-driven animation): a block fades and rises as it enters the screen. A browser without it (or a visitor with
+   reduced motion, or a slow phone: `html.lite`) simply shows the block: nothing is ever hidden by default, and it needs no JavaScript. `transform` and
+   `opacity` only. A hover lift on the same element uses the separate `translate` property, because an animation owns `transform`. */
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not(.lite) .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+    :root:not(.lite) .reveal:nth-child(even) {
+      animation-range: entry 8% entry 43%;
+    }
+  }
+}
+
+/* The link: an underline that is faint at rest and turns the brand colour on hover. */
+@utility link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: color-mix(in oklch, var(--primary) 40%, transparent);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
+  &:hover {
+    text-decoration-color: var(--primary);
+  }
+}
+
+/* UI redesign: the poster headings, the liquid letters, the moving water. */
+.text-display, .text-title, .text-heading, .font-display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+/* Letters filled with water up to a wave line: the outline is the text colour, the fill is two layers (a wave tile and a block). `clone` gives every wrapped line its own fill. */
+.liq {
+  color: transparent;
+  -webkit-text-stroke: 0.03em var(--foreground);
+  background-image: var(--wave), linear-gradient(var(--aqua), var(--aqua));
+  background-repeat: repeat-x, no-repeat;
+  background-size: 150px 20px, 100% 50%;
+  background-position: 0 50%, 0 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline: 0.05em;
+}
+/* Nastaliq letters are joined and have marks above them: no outline, a faint full letter under the water so the marks stay visible */
+html[lang='ur'] .liq {
+  -webkit-text-stroke: 0;
+  background-image: var(--wave), linear-gradient(var(--aqua), var(--aqua)), linear-gradient(var(--border), var(--border));
+  background-repeat: repeat-x, no-repeat, no-repeat;
+  background-size: 150px 20px, 100% 56%, 100% 100%;
+  background-position: 0 44%, 0 100%, 0 0;
+}
+@keyframes wave-move {
+  to { transform: translateX(120px); }
+}
+.wave-move {
+  animation: wave-move 5s linear infinite;
+}
+/* the big "How it works" heading: Nastaliq is large for its size, so Urdu is set smaller */
+.how-heading {
+  font-size: clamp(3rem, 1.5rem + 7.2vw, 8rem);
+}
+html[lang='ur'] .how-heading {
+  font-size: clamp(2.5rem, 1.2rem + 4.5vw, 5rem);
+}
+
+/* UI redesign: motion. Smooth scrolling, the water that keeps moving, a soft entrance and a calm theme change. Only `transform`, `opacity` (and the
+   letters' fill position) move. All of it stops under reduced motion and on a slow phone (`html.lite`). */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  /* the theme switch fades the colours instead of snapping (the class is set by the switch for 0.5s) */
+  .theme-anim, .theme-anim *, .theme-anim *::before, .theme-anim *::after {
+    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, fill 0.4s ease, stroke 0.4s ease !important;
+  }
+  :root:not(.lite) .bottle-float {
+    animation: bottle-float 7s ease-in-out infinite;
+  }
+  :root:not(.lite) .bubble {
+    animation: bubble-rise 5s ease-in infinite;
+    animation-delay: var(--d, 0s);
+  }
+  :root:not(.lite) .contour-drift {
+    animation: contour-drift 16s ease-in-out infinite alternate;
+  }
+  :root:not(.lite) .liq {
+    animation: liq-flow 6s linear infinite;
+  }
+  :root:not(.lite)[lang='ur'] .liq {
+    animation-name: liq-flow-ur;
+  }
+  :root:not(.lite) .pulse-ring::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid var(--primary);
+    pointer-events: none;
+    animation: pulse-ring 2.8s ease-out infinite;
+  }
+}
+@keyframes bottle-float {
+  50% { transform: translateY(-9px); }
+}
+@keyframes bubble-rise {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-80px); opacity: 0; }
+}
+@keyframes contour-drift {
+  to { transform: translate3d(0, 8px, 0) scaleX(1.03); }
+}
+@keyframes liq-flow {
+  to { background-position: 150px 50%, 0 100%; }
+}
+@keyframes liq-flow-ur {
+  to { background-position: 150px 44%, 0 100%, 0 0; }
+}
+@keyframes pulse-ring {
+  from { transform: scale(1); opacity: 0.55; }
+  to { transform: scale(1.45); opacity: 0; }
+}
+
+/* The "How it works" line draws itself as the section scrolls into view (scroll-driven, no script). A browser without it, reduced motion or a slow phone just shows the whole line. */
+@keyframes flow-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not(.lite) .flow-wrap {
+      view-timeline: --flow block;
+    }
+    :root:not(.lite) .flow-mask {
+      stroke-dashoffset: 1;
+      animation: flow-draw linear both;
+      animation-timeline: --flow;
+      animation-range: entry 10% cover 55%;
+    }
+  }
+}
