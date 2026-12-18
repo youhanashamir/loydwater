@@ -229,6 +229,14 @@ html[lang='ur'] :is(main, footer) :is(h2, p, span, a, li):not([data-mock] *) {
   }
 }
 
+/* The card: a hairline border, a soft two-layer shadow and a modest radius. One look for every card on the site (features, steps, pricing, contact). */
+@utility surface {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.25);
+  box-shadow: 0 1px 2px color-mix(in oklch, var(--foreground) 6%, transparent), 0 10px 28px -18px color-mix(in oklch, var(--foreground) 22%, transparent);
+}
+
 /* The link: an underline that is faint at rest and turns the brand colour on hover. */
 @utility link {
   text-decoration-line: underline;

@@ -27,7 +27,7 @@ export default async function PricingPage({ params }: Props) {
   return (
     <Page title={p.title}>
       <p className="text-lead text-muted-foreground">{p.intro}</p>
-      <section className="reveal relative mt-8 overflow-clip rounded-2xl border bg-card p-6 shadow-[0_8px_30px_-12px_oklch(0.3_0.06_240/0.2)] sm:p-8">
+      <section className="reveal relative mt-8 overflow-clip surface p-6 sm:p-8">
         <h2 className="relative font-semibold text-muted-foreground">{p.planName}</h2>
         <p className="relative mt-2 text-title">{p.price}</p>
         <p className="relative mt-4 rounded-xl bg-accent px-4 py-3 text-sm text-accent-foreground">{p.trial}</p>
@@ -44,7 +44,7 @@ export default async function PricingPage({ params }: Props) {
           {p.getStarted}
         </Link>
       </section>
-      <section className="reveal mt-12 rounded-2xl border bg-secondary p-6 sm:p-8">
+      <section className="reveal mt-12 rounded-xl border bg-secondary p-6 sm:p-8">
         <h2 className="text-heading">{p.metaHeading}</h2>
         <p className="mt-3 text-muted-foreground">{p.metaIntro}</p>
         <ul className="mt-5 space-y-3">

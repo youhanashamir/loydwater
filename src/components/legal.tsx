@@ -16,7 +16,7 @@ export function LegalPage({ title, updated, children }: { title: string; updated
         <p className="text-sm text-muted-foreground">Last updated: {updated}</p>
         <p className="mt-4 rounded-xl border border-dashed bg-card p-4 text-sm leading-6">TEMP Draft: this text has not been reviewed by a lawyer yet. Remove this notice once it has.</p>
         {sections.length > 3 && (
-          <nav aria-label="On this page" className="mt-6 rounded-2xl border bg-card p-5">
+          <nav aria-label="On this page" className="surface mt-6 p-5">
             <p className="text-sm font-semibold">On this page</p>
             <ol className="mt-3 list-none space-y-1 text-sm leading-6 sm:columns-2 sm:gap-8">
               {sections.map((s) => (

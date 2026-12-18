@@ -57,12 +57,12 @@ export default async function HomePage({ params }: Props) {
         <h2 className="how-heading font-display font-extrabold tracking-tight">{home.how.heading}</h2>
         <ol className="mt-10 grid gap-5 md:grid-cols-3">
           {home.how.steps.map((step, i) => (
-            <li key={step.title} className="reveal rounded-2xl border bg-card p-6">
-              <span aria-hidden className="grid size-10 place-items-center rounded-full bg-accent font-bold text-accent-foreground">
+            <li key={step.title} className="surface reveal p-6 sm:p-7">
+              <span aria-hidden className="grid size-9 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
                 {number.format(i + 1)}
               </span>
-              <h3 className="mt-5 text-heading">{step.title}</h3>
-              <p className="mt-2 leading-relaxed text-muted-foreground">{step.body}</p>
+              <h3 className="mt-4 text-xl font-bold tracking-tight">{step.title}</h3>
+              <p className="mt-2 text-[0.95rem] leading-7 text-muted-foreground">{step.body}</p>
             </li>
           ))}
         </ol>
