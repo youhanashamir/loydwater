@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import Script from 'next/script';
 import { Footer } from '@/components/footer';
 import { SiteHeader } from '@/components/site-header';
+import { BottomBar } from '@/components/menu/bottom-bar';
 import { isLang, isRtl, LANGS, SITE_URL } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import '../globals.css';
@@ -40,6 +41,7 @@ export default async function RootLayout({ children, params }: { children: React
         <SiteHeader lang={lang} />
         {children}
         <Footer lang={lang} />
+        <BottomBar lang={lang} />
       </body>
     </html>
   );

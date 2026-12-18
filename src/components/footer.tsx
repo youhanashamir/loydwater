@@ -5,7 +5,7 @@ import { pathFor, TEXTS, type Lang } from '@/lib/i18n';
 
 const LINK = 'inline-block py-1.5 transition-colors hover:text-foreground hover:underline hover:underline-offset-4';
 
-/** The footer of every page, as wide as the header: the brand and the company details, then two link groups. */
+/** The footer of every page, as wide as the header: the brand and the company details, then two link groups. Its bottom padding is the room the menu bar needs. */
 export function Footer({ lang }: { lang: Lang }) {
   const t = TEXTS[lang];
   const group = (label: string, links: React.ReactNode) => (
@@ -15,7 +15,7 @@ export function Footer({ lang }: { lang: Lang }) {
     </nav>
   );
   return (
-    <footer className="mt-24 border-t bg-secondary pb-10 pt-12 text-sm text-muted-foreground">
+    <footer className="mt-24 border-t bg-secondary pb-32 pt-12 text-sm text-muted-foreground">
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 md:px-8 md:grid-cols-[1.6fr_1fr_1fr]">
         <div>
           <Link href={pathFor(lang)} aria-label={t.siteName} className="inline-block rounded-md text-foreground">
