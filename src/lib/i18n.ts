@@ -20,6 +20,8 @@ export const TEXTS = {
     home: 'Home',
     features: 'Features',
     contact: 'Contact',
+    about: 'About us',
+    refund: 'Refund and Cancellation Policy',
     language: 'اردو', // the other language's own name
     showMenu: 'Show menu',
     theme: 'Switch between light and dark mode',
@@ -43,6 +45,8 @@ export const TEXTS = {
     home: 'ہوم',
     features: 'خصوصیات',
     contact: 'رابطہ',
+    about: 'ہمارے بارے میں',
+    refund: 'رقم کی واپسی اور منسوخی کی پالیسی',
     language: 'English',
     showMenu: 'مینو دکھائیں',
     theme: 'روشن اور تاریک موڈ بدلیں',

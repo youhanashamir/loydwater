@@ -28,7 +28,7 @@ export function Footer({ lang }: { lang: Lang }) {
         {group(
           t.pages,
           <>
-            {(['features', 'pricing', 'contact'] as const).map((page) => (
+            {(['features', 'pricing', 'about', 'contact'] as const).map((page) => (
               <li key={page}>
                 <Link href={pathFor(lang, `/${page}`)} className={LINK}>
                   {t[page]}
@@ -41,7 +41,7 @@ export function Footer({ lang }: { lang: Lang }) {
           t.legal,
           // Plain links: the legal pages are English only, so they sit in the other `<html lang>`: a full page load, as the language tab.
           <>
-            {([['privacy-policy', t.privacy], ['terms', t.terms], ['data-deletion', t.deletion]] as const).map(([path, label]) => (
+            {([['privacy-policy', t.privacy], ['terms', t.terms], ['refund-policy', t.refund], ['data-deletion', t.deletion]] as const).map(([path, label]) => (
               <li key={path}>
                 <a href={pathFor('en', `/${path}`)} className={LINK}>
                   {label}
