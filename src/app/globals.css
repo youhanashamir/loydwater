@@ -8,10 +8,10 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans), sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
-  --font-display: var(--font-barlow), var(--font-geist-sans), sans-serif;
+  --font-display: var(--font-jakarta), system-ui, sans-serif;
   --color-sky: var(--sky);
   --color-aqua: var(--aqua);
   --color-deep: var(--deep);
@@ -40,52 +40,51 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* The type scale. The three heading sizes are poster type: the condensed display face in capitals (`.text-display`, `.text-title`, `.text-heading` below). Urdu overrides both below. */
+/* The type scale: Plus Jakarta Sans, bold, tight, in normal case (`.text-display`, `.text-title`, `.text-heading` below). Urdu overrides both below. */
 @theme {
-  --text-display: clamp(2.5rem, 1.2rem + 4.2vw, 7rem);
-  --text-display--line-height: 0.96;
-  --text-display--letter-spacing: -0.005em;
-  --text-display--font-weight: 700;
-  --text-title: clamp(2.5rem, 1.4rem + 4vw, 4.5rem);
-  --text-title--line-height: 0.98;
-  --text-title--letter-spacing: -0.005em;
-  --text-title--font-weight: 700;
-  --text-heading: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
-  --text-heading--line-height: 1.02;
-  --text-heading--letter-spacing: 0;
+  --text-display: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.025em;
+  --text-display--font-weight: 800;
+  --text-title: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.025em;
+  --text-title--font-weight: 800;
+  --text-heading: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  --text-heading--line-height: 1.2;
+  --text-heading--letter-spacing: -0.015em;
   --text-heading--font-weight: 700;
-  --text-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
-  --text-lead--line-height: 1.6;
-  --text-lead--letter-spacing: -0.005em;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-lead--line-height: 1.65;
+  --text-lead--letter-spacing: 0;
 }
 
-/* UI redesign: paper-white water, ink navy, cobalt. Everything here is checked by `scripts/check-contrast.mjs` (WCAG AA): run it after changing a colour. */
+/* A clean white page, navy ink and one teal (the water colour). Everything here is checked by `scripts/check-contrast.mjs` (WCAG AA): run it after changing a colour. */
 :root {
-  --background: oklch(0.954 0.01 181);
-  --foreground: oklch(0.205 0.048 250);
-  --card: oklch(0.992 0.002 165);
-  --card-foreground: oklch(0.205 0.048 250);
-  --popover: oklch(0.992 0.002 165);
-  --popover-foreground: oklch(0.205 0.048 250);
-  --primary: oklch(0.497 0.283 264);
-  --primary-foreground: oklch(0.995 0.003 165);
-  --secondary: oklch(0.928 0.016 183);
-  --secondary-foreground: oklch(0.205 0.048 250);
-  --muted: oklch(0.928 0.016 183);
-  --muted-foreground: oklch(0.491 0.044 243);
-  --accent: oklch(0.909 0.025 206);
-  --accent-foreground: oklch(0.205 0.048 250);
+  --background: oklch(0.99 0.004 205);
+  --foreground: oklch(0.22 0.045 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.045 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.045 250);
+  --primary: oklch(0.5 0.1 205);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.955 0.014 205);
+  --secondary-foreground: oklch(0.22 0.045 250);
+  --muted: oklch(0.955 0.014 205);
+  --muted-foreground: oklch(0.46 0.035 240);
+  --accent: oklch(0.925 0.045 200);
+  --accent-foreground: oklch(0.28 0.06 230);
   --destructive: oklch(0.5 0.2 27);
-  --border: oklch(0.8 0.02 230);
-  --input: oklch(0.56 0.04 240);
-  --ring: oklch(0.497 0.283 264);
-  --radius: 0.875rem;
-  /* brand extras: sky = pale water, aqua = the water colour (liquid letters, bottle), deep = dark water */
-  --sky: oklch(0.927 0.033 201);
-  --aqua: oklch(0.707 0.119 206);
-  --deep: oklch(0.237 0.077 257);
+  --border: oklch(0.9 0.012 210);
+  --input: oklch(0.58 0.03 230);
+  --ring: oklch(0.5 0.1 205);
+  --radius: 0.75rem;
+  /* brand extras: sky = pale water, aqua = the water colour (the bottle), deep = dark water */
+  --sky: oklch(0.925 0.045 200);
+  --aqua: oklch(0.74 0.12 205);
+  --deep: oklch(0.24 0.06 250);
   --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='20'%3E%3Cpath d='M0 10Q18.75 1 37.5 10T75 10T112.5 10T150 10V20H0Z' fill='%2312b5c4'/%3E%3C/svg%3E");
-  /* the glass (copied from the client app's index.css, tinted water blue) */
   --lens-tint: oklch(0.62 0.14 230);
   --glass-fill: oklch(0.99 0.01 230 / 0.55);
   --glass-edge: oklch(1 0 0 / 0.9);
@@ -94,33 +93,33 @@
 }
 
 .dark {
-  --background: oklch(0.145 0.03 248);
-  --foreground: oklch(0.962 0.015 187);
-  --card: oklch(0.215 0.05 254);
-  --card-foreground: oklch(0.962 0.015 187);
-  --popover: oklch(0.215 0.05 254);
-  --popover-foreground: oklch(0.962 0.015 187);
-  --primary: oklch(0.856 0.155 178);
-  --primary-foreground: oklch(0.181 0.048 253);
-  --secondary: oklch(0.258 0.061 253);
-  --secondary-foreground: oklch(0.962 0.015 187);
-  --muted: oklch(0.258 0.061 253);
-  --muted-foreground: oklch(0.702 0.041 231);
-  --accent: oklch(0.296 0.063 246);
-  --accent-foreground: oklch(0.962 0.015 187);
+  --background: oklch(0.2 0.04 250);
+  --foreground: oklch(0.96 0.01 200);
+  --card: oklch(0.25 0.045 250);
+  --card-foreground: oklch(0.96 0.01 200);
+  --popover: oklch(0.25 0.045 250);
+  --popover-foreground: oklch(0.96 0.01 200);
+  --primary: oklch(0.8 0.12 195);
+  --primary-foreground: oklch(0.2 0.05 250);
+  --secondary: oklch(0.29 0.05 250);
+  --secondary-foreground: oklch(0.96 0.01 200);
+  --muted: oklch(0.29 0.05 250);
+  --muted-foreground: oklch(0.76 0.03 230);
+  --accent: oklch(0.34 0.06 235);
+  --accent-foreground: oklch(0.96 0.01 200);
   --destructive: oklch(0.72 0.17 22);
-  --border: oklch(0.36 0.05 245);
-  --input: oklch(0.6 0.05 240);
-  --ring: oklch(0.856 0.155 178);
-  --sky: oklch(0.281 0.069 252);
-  --aqua: oklch(0.856 0.155 178);
-  --deep: oklch(0.277 0.104 260);
+  --border: oklch(0.36 0.04 245);
+  --input: oklch(0.64 0.04 235);
+  --ring: oklch(0.8 0.12 195);
+  --sky: oklch(0.3 0.06 240);
+  --aqua: oklch(0.8 0.12 195);
+  --deep: oklch(0.26 0.07 255);
   --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='20'%3E%3Cpath d='M0 10Q18.75 1 37.5 10T75 10T112.5 10T150 10V20H0Z' fill='%2319f0d0'/%3E%3C/svg%3E");
   --lens-tint: oklch(0.7 0.12 230);
   --glass-fill: oklch(0.24 0.04 250 / 0.55);
   --glass-edge: oklch(1 0 0 / 0.16);
   --glass-shadow: oklch(0 0.05 250 / 0.55);
-  --glass-solid: oklch(0.24 0.04 250);
+  --glass-solid: oklch(0.27 0.045 250);
 }
 
 @layer base {
@@ -146,7 +145,7 @@
 /* Urdu is set in Nastaliq (loaded only on /ur). Its letters are tall, sit low and are joined, so page text needs tall lines and NO letter-spacing
    (a negative value pulls the joined letters apart). The bar keeps its own. */
 html[lang='ur'] body {
-  font-family: var(--font-urdu), var(--font-geist-sans), sans-serif;
+  font-family: var(--font-urdu), var(--font-jakarta), sans-serif;
 }
 html[lang='ur'] :is(main, footer) :is(h1, h2, p, span, a, li) {
   letter-spacing: 0;
@@ -242,10 +241,9 @@ html[lang='ur'] :is(main, footer) :is(h2, p, span, a, li):not([data-mock] *) {
   }
 }
 
-/* UI redesign: the poster headings, the liquid letters, the moving water. */
+/* The headings: Plus Jakarta Sans, bold, normal case. */
 .text-display, .text-title, .text-heading, .font-display {
   font-family: var(--font-display);
-  text-transform: uppercase;
 }
 /* Letters filled with water up to a wave line: the outline is the text colour, the fill is two layers (a wave tile and a block). `clone` gives every wrapped line its own fill. */
 .liq {
@@ -277,7 +275,7 @@ html[lang='ur'] .liq {
 }
 /* the big "How it works" heading: Nastaliq is large for its size, so Urdu is set smaller */
 .how-heading {
-  font-size: clamp(3rem, 1.5rem + 7.2vw, 8rem);
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem);
 }
 html[lang='ur'] .how-heading {
   font-size: clamp(2.5rem, 1.2rem + 4.5vw, 5rem);

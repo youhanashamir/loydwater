@@ -3,9 +3,9 @@ import type { HeroVisual } from '@/lib/home-texts';
 // The picture is drawn on a 560 x 720 board; every size below is a share of the board's width (`cqw`), so it scales as one piece on any screen.
 const cq = (px: number) => `${(px / 5.6).toFixed(3)}cqw`;
 const text = (px: number) => `max(10.5px, ${cq(px)})`;
-const INK = 'oklch(0.205 0.048 250)';
-const PAPER = 'oklch(0.985 0.004 165)';
-const BLUE = 'oklch(0.497 0.283 264)';
+const INK = 'oklch(0.22 0.045 250)';
+const PAPER = 'oklch(1 0 0)';
+const BLUE = 'oklch(0.5 0.1 205)';
 const BOTTLE = 'M118 40H182V86C182 112 262 122 262 172V455Q262 490 228 490H72Q38 490 38 455V172C38 122 118 112 118 86Z';
 const TEAR = 'polygon(0 0,100% 0,100% calc(100% - 12px),95% 100%,90% calc(100% - 12px),85% 100%,80% calc(100% - 12px),75% 100%,70% calc(100% - 12px),65% 100%,60% calc(100% - 12px),55% 100%,50% calc(100% - 12px),45% 100%,40% calc(100% - 12px),35% 100%,30% calc(100% - 12px),25% 100%,20% calc(100% - 12px),15% 100%,10% calc(100% - 12px),5% 100%,0 calc(100% - 12px))';
 const delay = (s: number) => ({ '--d': `${s}s` }) as React.CSSProperties;
@@ -25,8 +25,8 @@ export function HeroArt({ v }: { v: HeroVisual }) {
     borderEndStartRadius: cq(4),
     background: PAPER,
     color: INK,
-    border: `1.5px solid ${INK}`,
-    boxShadow: `${cq(5)} ${cq(5)} 0 ${INK}`,
+    border: '1px solid oklch(0.9 0.012 210)',
+    boxShadow: `0 ${cq(6)} ${cq(18)} oklch(0.3 0.06 240 / 0.14)`,
     fontSize: text(14),
     lineHeight: 1.55,
   };
@@ -63,7 +63,7 @@ export function HeroArt({ v }: { v: HeroVisual }) {
         <path d={BOTTLE} fill="none" stroke="currentColor" strokeWidth="5" strokeLinejoin="round" />
         <rect x="108" y="8" width="84" height="34" rx="6" fill="currentColor" />
         <path d="M38 300H262M38 440H262" stroke="currentColor" strokeOpacity=".35" strokeWidth="1.6" strokeDasharray="3 7" />
-        <text x="150" y="380" textAnchor="middle" fontFamily="var(--font-barlow), sans-serif" fontSize="58" fontWeight="700" fill="#fff">
+        <text x="150" y="380" textAnchor="middle" fontFamily="var(--font-jakarta), sans-serif" fontSize="52" fontWeight="800" fill="#fff">
           19 L
         </text>
       </svg>
@@ -93,17 +93,17 @@ export function HeroArt({ v }: { v: HeroVisual }) {
           <span>{v.cardTitle}</span>
           <span>#0412</span>
         </div>
-        <hr className="border-0 border-t-[1.5px] border-dashed" style={{ margin: `${cq(14)} 0`, borderColor: 'oklch(0.205 0.048 250 / 0.35)' }} />
+        <hr className="border-0 border-t-[1.5px] border-dashed" style={{ margin: `${cq(14)} 0`, borderColor: 'oklch(0.22 0.045 250 / 0.35)' }} />
         <p className="font-mono uppercase tracking-wider opacity-60" style={{ fontSize: text(11) }}>
           {v.cardBadge}
         </p>
-        <p className="font-display font-bold uppercase" style={{ fontSize: text(27), lineHeight: 1.05, margin: `${cq(4)} 0` }}>
+        <p className="font-display font-extrabold" style={{ fontSize: text(25), lineHeight: 1.05, margin: `${cq(4)} 0` }}>
           {v.item}
         </p>
         <p className="opacity-70" style={{ fontSize: text(13) }}>
           {v.detail}
         </p>
-        <hr className="border-0 border-t-[1.5px] border-dashed" style={{ margin: `${cq(14)} 0`, borderColor: 'oklch(0.205 0.048 250 / 0.35)' }} />
+        <hr className="border-0 border-t-[1.5px] border-dashed" style={{ margin: `${cq(14)} 0`, borderColor: 'oklch(0.22 0.045 250 / 0.35)' }} />
         <div className="flex items-center justify-between font-mono uppercase tracking-wider" style={{ fontSize: text(11) }}>
           <span>{v.time}</span>
         </div>

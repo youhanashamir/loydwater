@@ -29,7 +29,7 @@ export default async function ContactPage({ params }: Props) {
             <h2 className="text-heading">{c.aboutHeading}</h2>
             <p className="mt-3 text-lead text-muted-foreground">{c.about}</p>
           </section>
-          <section className="reveal rounded-2xl border-2 border-foreground bg-card p-6 sm:p-8">
+          <section className="reveal rounded-2xl border bg-card p-6 sm:p-8">
             <h2 className="mb-4 text-heading">{c.detailsHeading}</h2>
             <CompanyDetails lang={lang} variant="card" />
           </section>
@@ -38,7 +38,7 @@ export default async function ContactPage({ params }: Props) {
             <a href={`${COMPANY.appUrl}/login`} className="link text-foreground">{c.login}</a>
           </p>
         </div>
-        <section className="reveal min-w-0 rounded-2xl border-2 border-foreground bg-card p-6 shadow-[6px_6px_0_var(--foreground)] sm:p-8">
+        <section className="reveal min-w-0 rounded-2xl border bg-card p-6 shadow-[0_8px_30px_-12px_oklch(0.3_0.06_240/0.2)] sm:p-8">
           <h2 className="mb-5 text-heading">{c.formHeading}</h2>
           <ContactForm lang={lang} icons={{ warning: FEATURE_ICONS['warning-circle'], ok: FEATURE_ICONS['check-circle'] }} />
         </section>

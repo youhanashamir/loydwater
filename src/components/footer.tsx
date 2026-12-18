@@ -5,7 +5,7 @@ import { pathFor, TEXTS, type Lang } from '@/lib/i18n';
 
 const LINK = 'inline-block py-1.5 transition-colors hover:text-foreground hover:underline hover:underline-offset-4';
 
-/** The footer of every page, as wide as the header: the brand and the company details, then two link groups. Its bottom padding is the room the menu bar needs. */
+/** The footer of every page, as wide as the header: the brand and the company details, then two link groups. */
 export function Footer({ lang }: { lang: Lang }) {
   const t = TEXTS[lang];
   const group = (label: string, links: React.ReactNode) => (
@@ -15,8 +15,8 @@ export function Footer({ lang }: { lang: Lang }) {
     </nav>
   );
   return (
-    <footer className="dark relative overflow-clip bg-background pb-0 pt-14 text-sm text-muted-foreground">
-      <div className="relative mx-auto grid w-full max-w-[120rem] gap-10 px-5 md:px-10 xl:px-16 md:grid-cols-[1.6fr_1fr_1fr]">
+    <footer className="mt-24 border-t bg-secondary pb-10 pt-12 text-sm text-muted-foreground">
+      <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 md:px-8 md:grid-cols-[1.6fr_1fr_1fr]">
         <div>
           <Link href={pathFor(lang)} aria-label={t.siteName} className="inline-block rounded-md text-foreground">
             <Wordmark />
@@ -50,15 +50,6 @@ export function Footer({ lang }: { lang: Lang }) {
             ))}
           </>,
         )}
-      </div>
-      {/* the giant outlined brand name: decoration only, in the flow with room under it, so the menu bar floats below it and never covers it */}
-      <div
-        aria-hidden
-        dir="ltr"
-        className="reveal select-none px-5 pb-32 pt-16 text-center text-[clamp(7rem,30vw,21rem)] font-bold uppercase leading-[0.8] text-transparent [-webkit-text-stroke:2px_color-mix(in_oklch,var(--primary)_45%,transparent)]"
-        style={{ fontFamily: 'var(--font-barlow), sans-serif' }}
-      >
-        Lydra
       </div>
     </footer>
   );

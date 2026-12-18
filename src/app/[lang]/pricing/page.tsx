@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { AppIcon } from '@/components/icons/app-icon';
 import { FEATURE_ICONS } from '@/components/icons/feature-icons';
 import { Page } from '@/components/page';
 import { buttonVariants } from '@/components/ui/button';
-import { COMPANY } from '@/lib/company';
-import { isLang } from '@/lib/i18n';
+import { isLang, pathFor } from '@/lib/i18n';
 import { pageMetadata } from '@/lib/metadata';
 import { PRICING_TEXTS } from '@/lib/pricing-texts';
 
@@ -27,7 +27,7 @@ export default async function PricingPage({ params }: Props) {
   return (
     <Page title={p.title}>
       <p className="text-lead text-muted-foreground">{p.intro}</p>
-      <section className="reveal relative mt-8 overflow-clip rounded-2xl border-2 border-foreground bg-card p-6 shadow-[6px_6px_0_var(--foreground)] sm:p-8">
+      <section className="reveal relative mt-8 overflow-clip rounded-2xl border bg-card p-6 shadow-[0_8px_30px_-12px_oklch(0.3_0.06_240/0.2)] sm:p-8">
         <h2 className="relative font-semibold text-muted-foreground">{p.planName}</h2>
         <p className="relative mt-2 text-title">{p.price}</p>
         <p className="relative mt-4 rounded-xl bg-accent px-4 py-3 text-sm text-accent-foreground">{p.trial}</p>
@@ -40,11 +40,11 @@ export default async function PricingPage({ params }: Props) {
           ))}
         </ul>
         <p className="relative mt-6 text-sm text-muted-foreground">{p.howYouPay}</p>
-        <a href={`${COMPANY.appUrl}/signup`} className={buttonVariants({ size: 'lg', className: 'relative mt-5' })}>
+        <Link href={pathFor(lang, '/contact')} className={buttonVariants({ size: 'lg', className: 'relative mt-5' })}>
           {p.getStarted}
-        </a>
+        </Link>
       </section>
-      <section className="reveal mt-12 rounded-2xl border-2 border-dashed border-foreground/40 p-6 sm:p-8">
+      <section className="reveal mt-12 rounded-2xl border bg-secondary p-6 sm:p-8">
         <h2 className="text-heading">{p.metaHeading}</h2>
         <p className="mt-3 text-muted-foreground">{p.metaIntro}</p>
         <ul className="mt-5 space-y-3">

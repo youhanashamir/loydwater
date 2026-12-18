@@ -12,7 +12,7 @@ export function LanguageToggle({ lang }: { lang: Lang }) {
       href={otherLangHref(lang, usePathname())}
       hrefLang={other}
       lang={other}
-      className="inline-flex h-11 min-w-11 items-center justify-center rounded-full border-2 border-foreground px-4 text-sm font-semibold text-foreground transition-colors hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-95"
+      className="inline-flex h-10 min-w-10 items-center justify-center rounded-lg border px-3 text-sm font-semibold text-foreground transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-95"
     >
       {TEXTS[lang].language}
     </a>

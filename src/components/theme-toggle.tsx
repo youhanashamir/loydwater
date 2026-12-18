@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Light / dark switch. With no choice saved the site follows the system setting (the script in `[lang]/layout.tsx`); a click saves the visitor's choice.
+ * Light / dark switch. The site is light until the visitor picks dark (the script in `[lang]/layout.tsx`); a click saves the choice.
  * Which icon shows comes from CSS (`dark:`), not state, so the server and client HTML always match.
  */
 export function ThemeToggle({ label }: { label: string }) {
@@ -15,14 +15,14 @@ export function ThemeToggle({ label }: { label: string }) {
       localStorage.setItem('theme', dark ? 'dark' : 'light');
     } catch {} // private mode: the choice lasts until the page is closed
   };
-  const icon = 'size-5 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]';
+  const icon = 'size-[1.15rem] fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]';
   return (
     <button
       type="button"
       onClick={toggle}
       aria-label={label}
       title={label}
-      className="grid size-11 place-items-center rounded-full border-2 border-foreground text-foreground transition-colors hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-95"
+      className="grid size-10 place-items-center rounded-lg border text-foreground transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-95"
     >
       <svg aria-hidden viewBox="0 0 24 24" className={`${icon} dark:hidden`}>
         <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" />
